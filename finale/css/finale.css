@@ -1,0 +1,225 @@
+/* ==========================================================
+   FINALE — "your gift is waiting"
+   Deep night sky, echoing the sunset landing and the quiz's
+   moonlit chapter, styled after the Guardian Summon look.
+   ========================================================== */
+
+:root {
+  --deep: #0d0620;
+  --violet: #1b0e30;
+  --violet2: #2a1546;
+  --gold: #ffd77a;
+  --gold-soft: #ffe9b8;
+  --pink: #ff8fc7;
+  --cream: #f3ecff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Quicksand", sans-serif;
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--deep);
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse at 50% 105%, var(--violet2) 0%, var(--violet) 45%, var(--deep) 85%);
+}
+.stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.6;
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.95; }
+}
+
+.moon {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff8e0, var(--gold) 60%, rgba(255, 214, 122, 0.15) 100%);
+  box-shadow: 0 0 120px 40px rgba(255, 214, 122, 0.25);
+  opacity: 0.9;
+}
+
+/* ---------- stages ---------- */
+.stage {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 110px 22px 40px;
+  animation: fadeIn 0.6s ease;
+}
+.stage.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.emblem {
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  text-shadow: 0 0 18px rgba(255, 214, 122, 0.7);
+}
+.emblem.small { font-size: 24px; }
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pink);
+  opacity: 0.9;
+}
+
+.script-line {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(26px, 5.5vw, 40px);
+  color: var(--gold-soft);
+  max-width: 560px;
+  line-height: 1.3;
+  text-shadow: 0 0 30px rgba(255, 214, 122, 0.3);
+}
+
+.stage-final .script-line {
+  font-family: "Marck Script", cursive;
+  font-style: normal;
+  font-size: clamp(38px, 8vw, 64px);
+  margin-bottom: 18px;
+}
+
+.lead {
+  margin: 0 0 34px;
+  font-size: 15px;
+  opacity: 0.75;
+}
+
+.crystal-tally {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255, 214, 122, 0.5);
+}
+.crystal-tally-icon {
+  font-size: 30px;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 122, 0.8));
+}
+.crystal-tally-slash {
+  font-size: 20px;
+  opacity: 0.55;
+  font-weight: 600;
+}
+
+.tally-caption {
+  margin: 8px 0 36px;
+  font-size: 13px;
+  opacity: 0.6;
+  letter-spacing: 0.03em;
+}
+
+.wish-btn, .gift-btn {
+  display: inline-block;
+  border: none;
+  padding: 17px 42px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  color: #3a1f10;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(255, 214, 122, 0.45), 0 12px 30px rgba(0, 0, 0, 0.4);
+  animation: wishPulse 2s infinite;
+  transition: transform 0.2s ease;
+}
+.wish-btn:hover, .gift-btn:hover { transform: translateY(-2px); }
+
+@keyframes wishPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 122, 0.45), 0 12px 30px rgba(0, 0, 0, 0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(255, 214, 122, 0), 0 12px 30px rgba(0, 0, 0, 0.4); }
+}
+
+.final-message {
+  max-width: 480px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  opacity: 0.9;
+  margin: 0 0 32px;
+}
+
+/* ---------- sparkle burst on reveal ---------- */
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.burst-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--gold);
+  font-size: 16px;
+  opacity: 0;
+  text-shadow: 0 0 10px rgba(255, 214, 122, 0.9);
+  animation: burstOut 1.1s ease-out forwards;
+}
+@keyframes burstOut {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1); }
+}
+
+.signature {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  opacity: 0.5;
+  padding: 10px 0 22px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  .stage { padding-top: 96px; }
+  .crystal-tally { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars span, .wish-btn, .burst-star { animation: none !important; }
+}

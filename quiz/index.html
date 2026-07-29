@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Yeva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Marck+Script&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="../shared/crystals.css" />
+</head>
+<body>
+  <div id="sky"></div>
+
+  <div class="wrap">
+    <!-- START -->
+    <div class="start-screen" id="startScreen">
+      <div class="emblem" id="emblem"></div>
+      <h1 class="for-title" id="forTitle">For Yeva</h1>
+      <p class="for-sub" id="forSub">(Solve all the quizzes and get a prize at the end)</p>
+      <button class="start-btn" id="startBtn">Start</button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-shell" id="progressShell">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 30</div>
+    </div>
+
+    <!-- CHAPTER INTERSTITIAL -->
+    <div class="card chapter-card" id="chapterCard">
+      <div class="chapter-eyebrow" id="chapterEyebrow">Chapter 1</div>
+      <h2 class="chapter-title" id="chapterTitle">Sailor Moon</h2>
+      <div class="banner" id="chapterBanner">
+        <img
+          id="chapterImg"
+          src=""
+          alt=""
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="fallback" id="chapterFallback"></div>
+      </div>
+      <button class="chapter-continue" id="chapterContinueBtn">Continue →</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="card" id="quizCard">
+      <span class="theme-tag" id="themeTag">Sailor Moon</span>
+      <div class="q-num" id="qNum">Question 1</div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="fact" id="fact"></div>
+      <button class="next-btn" id="nextBtn">Next →</button>
+    </div>
+
+    <!-- FINAL -->
+    <div class="card final" id="finalCard">
+      <h2 id="finalTitle">Quest Complete ✦</h2>
+      <p class="score" id="scoreText"></p>
+      <p style="font-size: 14px; opacity: 0.8; max-width: 380px" id="finalSubtitle"></p>
+      <button class="prize-btn" id="prizeBtn">Claim your prize 🎁</button>
+      <div class="prize-reveal" id="prizeReveal">Your prize is waiting for you in your favourite game 🩵</div>
+      <a class="continue-btn" id="continueBtn" href="../puzzle/index.html">Continue Your Journey →</a>
+    </div>
+
+    <footer class="signature" id="footerSignature">With love from Rese for Yeva</footer>
+  </div>
+
+  <!-- data.js must load before app.js: it defines CONFIG, CHAPTER_META, QUESTIONS, etc. -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="../shared/crystals.js"></script>
+</body>
+</html>

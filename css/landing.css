@@ -1,0 +1,248 @@
+/* ==========================================================
+   LANDING — "For Princess Yeva"
+   A sunset sky: deep dusk violet fading through magenta into
+   a warm amber horizon, echoing the night/dawn/day worlds that
+   follow, and glowing gold like the crystals that tie them
+   together.
+   ========================================================== */
+
+:root {
+  --sunset-deep: #1b0e30;
+  --sunset-violet: #4a2360;
+  --sunset-magenta: #a83a68;
+  --sunset-orange: #ff6f47;
+  --sunset-amber: #ffb347;
+  --sunset-gold: #ffd77a;
+  --cream: #fff3e0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Quicksand", sans-serif;
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ---------- sky ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(
+    180deg,
+    var(--sunset-deep) 0%,
+    var(--sunset-violet) 32%,
+    var(--sunset-magenta) 58%,
+    var(--sunset-orange) 80%,
+    var(--sunset-amber) 100%
+  );
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  height: 45%;
+}
+.stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.7;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+.sun-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: 620px;
+  height: 620px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 214, 122, 0.55) 0%, rgba(255, 111, 71, 0.25) 45%, transparent 72%);
+  filter: blur(2px);
+  animation: glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.85; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 220px;
+  height: 220px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6da, var(--sunset-gold) 55%, var(--sunset-orange) 100%);
+  box-shadow: 0 0 90px 20px rgba(255, 179, 71, 0.55);
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: var(--sunset-deep);
+  clip-path: polygon(
+    0% 60%, 8% 45%, 18% 58%, 30% 38%, 42% 55%,
+    55% 30%, 68% 52%, 80% 40%, 92% 58%, 100% 48%,
+    100% 100%, 0% 100%
+  );
+  opacity: 0.9;
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+}
+.sparkles span {
+  position: absolute;
+  color: var(--sunset-gold);
+  font-size: 10px;
+  opacity: 0;
+  animation: sparkleFloat 7s ease-in infinite;
+  text-shadow: 0 0 6px rgba(255, 214, 122, 0.8);
+}
+@keyframes sparkleFloat {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.1); }
+}
+
+/* ---------- hero ---------- */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px 40px;
+  gap: 6px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sunset-gold);
+  opacity: 0.85;
+}
+
+.hero-title {
+  margin: 10px 0 4px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(48px, 10vw, 96px);
+  line-height: 1.06;
+  background: linear-gradient(180deg, #fffaf0 0%, var(--sunset-gold) 55%, var(--sunset-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 46px rgba(255, 214, 122, 0.35);
+}
+
+.hero-subtitle {
+  max-width: 480px;
+  margin: 14px 0 30px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--cream);
+  opacity: 0.88;
+}
+
+.start-btn {
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe9b8, var(--sunset-gold));
+  color: #3a1f10;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(255, 143, 71, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(255, 143, 71, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.start-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- path row ---------- */
+.path-row {
+  margin-top: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.path-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 84px;
+}
+.path-icon {
+  font-size: 22px;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 122, 0.5));
+}
+.path-label {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  opacity: 0.75;
+}
+.path-line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 214, 122, 0), rgba(255, 214, 122, 0.7), rgba(255, 214, 122, 0));
+}
+
+/* ---------- footer ---------- */
+.signature {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  opacity: 0.55;
+  padding: 10px 0 22px;
+}
+
+@media (max-width: 480px) {
+  .hero { padding-top: 84px; }
+  .hero-subtitle { font-size: 14.5px; }
+  .path-row { gap: 4px; }
+  .path-line { width: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars span, .sparkles span, .sun-glow { animation: none !important; }
+}

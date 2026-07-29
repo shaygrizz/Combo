@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collect & Win</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Baloo+2:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../shared/crystals.css">
+</head>
+<body>
+<div class="sun"></div>
+<audio id="bg-music" preload="none"></audio>
+
+<section class="stage active" id="stage-intro">
+  <h1 class="hero-title">For Princess Yeva</h1>
+  <p class="hero-subtitle">Funny game for a cute lovely smart girl</p>
+  <button class="main-btn" onclick="startPuzzles()">Start</button>
+  <div class="coins-track">
+    <div class="coin" id="dot0">1</div>
+    <div class="coin" id="dot1">2</div>
+    <div class="coin" id="dot2">3</div>
+    <div class="coin" id="dot3">4</div>
+  </div>
+</section>
+
+<section class="stage" id="stage-puzzle">
+  <div class="eyebrow pixel" id="puzzle-title">PUZZLE 1 OF 4</div>
+  <div id="puzzle-status">Solved: <b id="solved-count">0</b> / 16</div>
+  <div class="grid-wrap">
+    <div id="puzzle-grid"></div>
+  </div>
+  <div class="tray-wrap">
+    <div class="tray-label">Pieces — drag to the right spot</div>
+    <div id="piece-tray"></div>
+    <div class="tray-scrollbar"><div class="tray-scrollbar-thumb" id="tray-thumb"></div></div>
+  </div>
+  <button class="main-btn" id="puzzle-next" onclick="nextPuzzle()">Next Puzzle</button>
+</section>
+
+<section class="stage" id="stage-finale">
+  <div class="eyebrow pixel">LEVEL COMPLETE</div>
+  <h1 class="pixel">CONGRATULATIONS!</h1>
+  <p class="lead">You solved all 4 puzzles. Time to claim your prize.</p>
+
+  <button class="main-btn" id="prize-btn" onclick="takePrize()">Claim Prize</button>
+  <a class="continue-btn" id="continue-btn" href="../something/index.html">Continue Your Journey →</a>
+</section>
+
+<div class="signature">With love from Rese for Yeva</div>
+
+<div id="flower-overlay">
+  <div class="flower-field">
+
+    <div class="flower rose" style="--x:10%; --y:18%; --size:480px; --delay:0.1s;">
+      <div class="petal-ring ring-3"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+      <div class="petal-ring ring-2"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+      <div class="petal-ring ring-1"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+    </div>
+    <div class="leaf left" style="--delay:0.1s;"></div>
+
+    <div class="flower peony" style="--x:82%; --y:15%; --size:440px; --delay:0.5s;">
+      <div class="petal-ring ring-1"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+      <div class="petal-ring ring-2"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+      <div class="petal-ring ring-3"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+    </div>
+
+    <div class="flower daisy" style="--x:14%; --y:82%; --size:420px; --delay:0.9s;">
+      <div class="petal-ring ring-1">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+      </div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower rose" style="--x:86%; --y:84%; --size:380px; --delay:1.1s;">
+      <div class="petal-ring ring-3"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+      <div class="petal-ring ring-2"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+      <div class="petal-ring ring-1"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+    </div>
+    <div class="leaf right" style="--delay:1.1s;"></div>
+
+    <div class="flower daisy" style="--x:50%; --y:50%; --size:640px; --delay:1.3s;">
+      <div class="petal-ring ring-1">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+      </div>
+      <div class="center"></div>
+    </div>
+
+  </div>
+
+  <div class="fw-message">
+    <h1>Flowers for the <em>most beautiful</em>,<br>smart and adorable girl</h1>
+    <a class="fw-continue-btn" href="../something/index.html">Continue Your Journey →</a>
+  </div>
+</div>
+<script src="../shared/crystals.js"></script>
+<script src="js/config.js"></script>
+<script src="js/music.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/drag.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

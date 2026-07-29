@@ -1,0 +1,111 @@
+/* ==========================================================
+   CRYSTAL COUNTER — shared across every page of the journey.
+   Dark-glass gold pill, inspired by the "Guardian Summon" look.
+   Include this file + crystals.js on every page.
+   ========================================================== */
+
+#yeva-crystal-widget {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 16, 46, 0.72), rgba(18, 8, 28, 0.72));
+  border: 1px solid rgba(255, 214, 122, 0.55);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 214, 122, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+  color: #fff3d6;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: default;
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+
+#yeva-crystal-widget .yeva-crystal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 15px;
+  color: #ffd77a;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 122, 0.85));
+  transform: rotate(0deg);
+  animation: yeva-crystal-spin 5s ease-in-out infinite;
+}
+
+@keyframes yeva-crystal-spin {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(6deg) scale(1.08); }
+}
+
+#yeva-crystal-widget .yeva-crystal-count {
+  min-width: 18px;
+  text-align: left;
+  text-shadow: 0 0 10px rgba(255, 214, 122, 0.5);
+}
+
+#yeva-crystal-widget .yeva-crystal-max {
+  opacity: 0.55;
+  font-weight: 600;
+  font-size: 12px;
+  margin-left: -2px;
+}
+
+#yeva-crystal-widget.yeva-pulse {
+  animation: yeva-widget-pulse 0.5s ease;
+}
+
+@keyframes yeva-widget-pulse {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.yeva-crystal-gain {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffe9a8;
+  text-shadow: 0 0 8px rgba(255, 214, 122, 0.9);
+  pointer-events: none;
+  animation: yeva-gain-float 1.15s ease forwards;
+}
+
+@keyframes yeva-gain-float {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.9); }
+  15%  { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  75%  { opacity: 1; transform: translateY(-26px) scale(1); }
+  100% { opacity: 0; transform: translateY(-34px) scale(0.95); }
+}
+
+@media (max-width: 480px) {
+  #yeva-crystal-widget {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px 6px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #yeva-crystal-widget .yeva-crystal-icon,
+  #yeva-crystal-widget.yeva-pulse,
+  .yeva-crystal-gain {
+    animation: none !important;
+  }
+}
